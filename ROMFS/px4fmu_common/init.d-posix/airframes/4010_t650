@@ -73,7 +73,7 @@ param set-default SIM_GZ_EC_FUNC4 104
 # the simulated ESC signal is cropped to integers :(
 # this throttle mapping gives the highest signal resolution
 # min 1, not 0: PX4 counts a simulated ESC as armed only if its output is > 0, near-zero thrust at armed idle
-# rounds to 0 and the ESC arming check (FD_ESCS_EN) disarms the UAV right after arming
+# rounds to 0 and the ESC arming check disarms the UAV right after arming
 param set-default SIM_GZ_EC_MIN1 1
 param set-default SIM_GZ_EC_MIN2 1
 param set-default SIM_GZ_EC_MIN3 1
