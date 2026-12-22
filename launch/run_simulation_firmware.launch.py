@@ -36,7 +36,7 @@ def generate_launch_description():
             default_value=PathJoinSubstitution([
                 FindPackageShare('mrs_uav_gazebo_simulator'), 'ROMFS'
             ]),
-            description='Path to the PX4 ROMFS directory.'
+            description='Path to the ROMFS directory with the airframe of the vehicle, it can also override our px4-rc.* files.'
         ),
         DeclareLaunchArgument('interactive', default_value='true', description='Run PX4 in interactive mode.')
     ]
@@ -49,9 +49,9 @@ def generate_launch_description():
     px4_sitl_process = ExecuteProcess(
         cmd=[
             PathJoinSubstitution([FindPackagePrefix('px4'), 'lib/px4/px4']),
-            PathJoinSubstitution([LaunchConfiguration('ROMFS_PATH'), 'px4fmu_common']),
+            PathJoinSubstitution([FindPackageShare('px4'), 'etc']),
             '-s',
-            'etc/init.d-posix/rcS',
+            PathJoinSubstitution([FindPackageShare('mrs_uav_gazebo_simulator'), 'ROMFS/px4fmu_common/init.d-posix/rcS']),
             px4_interactive_mode,
             '-i',
             LaunchConfiguration('ID'),
@@ -72,6 +72,7 @@ def generate_launch_description():
             SetEnvironmentVariable('PX4_GZ_MODEL_NAME', LaunchConfiguration('name')),
             SetEnvironmentVariable('CONNECT_TO_QGC', LaunchConfiguration('CONNECT_TO_QGC')),
             SetEnvironmentVariable('VEHICLE_BASE_PORT', LaunchConfiguration('vehicle_base_port')),
+            SetEnvironmentVariable('MRS_ROMFS', PathJoinSubstitution([LaunchConfiguration('ROMFS_PATH'), 'px4fmu_common/init.d-posix'])),
 
             # The process to run
             px4_sitl_process
