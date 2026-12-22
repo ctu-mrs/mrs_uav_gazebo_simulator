@@ -10,8 +10,8 @@ set +e
 # shellcheck disable=SC1091
 . px4-alias.sh
 
-#search path for sourcing px4-rc.*
-PATH="$PATH:${R}etc/init.d-posix"
+#search path for sourcing px4-rc.*: the package of the vehicle (MRS_ROMFS), this package, PX4
+PATH="$PATH:$MRS_ROMFS:$(dirname "$0"):${R}etc/init.d-posix"
 
 #
 # Main SITL startup script
@@ -53,9 +53,9 @@ then
 	# Find the matching Autostart ID (file name has the form: [0-9]+_${PX4_SIM_MODEL})
 	# TODO: unify with rc.autostart generation
 	# shellcheck disable=SC2012
-	REQUESTED_AUTOSTART=$(ls "${R}etc/init.d-posix/airframes" | sed -n 's/^\([0-9][0-9]*\)_'${PX4_SIM_MODEL}'$/\1/p')
+	REQUESTED_AUTOSTART=$(ls "$MRS_ROMFS/airframes" | sed -n 's/^\([0-9][0-9]*\)_'${PX4_SIM_MODEL}'$/\1/p')
 	if [ -z "$REQUESTED_AUTOSTART" ]; then
-		echo "ERROR [init] Unknown model $PX4_SIM_MODEL (not found by name on ${R}etc/init.d-posix/airframes)"
+		echo "ERROR [init] Unknown model $PX4_SIM_MODEL (not found by name on $MRS_ROMFS/airframes)"
 		exit 1
 	else
 		SYS_AUTOSTART=$REQUESTED_AUTOSTART
@@ -203,7 +203,7 @@ fi
 # Autostart ID
 autostart_file=''
 # shellcheck disable=SC2231
-for f in ${R}etc/init.d-posix/airframes/"$(param show -q SYS_AUTOSTART)"_*
+for f in "$MRS_ROMFS"/airframes/"$(param show -q SYS_AUTOSTART)"_*
 do
 	filename=$(basename "$f")
 	case "$filename" in
