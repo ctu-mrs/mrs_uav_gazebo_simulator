@@ -19,7 +19,7 @@
   <depend>rclpy</depend>
   <depend>python3-jinja2</depend>
   <depend>ros_gz</depend>
-  <depend>px4</depend>
+  <depend version_gte="1.18.0">px4</depend>
   <depend>std_msgs</depend>
   <depend>mrs_msgs</depend>
   <depend>mrs_uav_px4_api</depend>
