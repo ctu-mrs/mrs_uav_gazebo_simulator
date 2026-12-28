@@ -1,0 +1,19 @@
+#!/bin/sh
+# shellcheck disable=SC2154
+
+# Replaces PX4's px4-rc.gzsim. The MRS drone spawner starts PX4 after it has spawned the vehicle, so the world is running:
+# PX4's calls of the gz command line tool to find it and to wait for it would only delay the start by about 2 s each.
+if ! gz_bridge start -w "${PX4_GZ_WORLD:-default}" -n "${PX4_GZ_MODEL_NAME}"; then
+	echo "ERROR [init] gz_bridge failed to start and attach to ${PX4_GZ_MODEL_NAME}"
+	exit 1
+fi
+
+# sensors simulated by PX4, for models without them
+if param compare -s SENS_EN_MAGSIM 1
+then
+	sensor_mag_sim start
+fi
+if param compare -s SENS_EN_ARSPDSIM 1
+then
+	sensor_airspeed_sim start
+fi
