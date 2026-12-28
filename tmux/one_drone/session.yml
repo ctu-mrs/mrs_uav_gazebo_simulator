@@ -23,7 +23,7 @@ windows:
       panes:
         - ros2 launch mrs_uav_gazebo_simulator simulation.launch.py gz_headless:=false gz_verbose:=true
         - |
-          waitForGazebo; ros2 service call /mrs_drone_spawner/spawn mrs_msgs/srv/String "{value: '1 --$UAV_TYPE --enable-rangefinder'}"
+          waitForGazebo && ros2 service call /mrs_drone_spawner/spawn mrs_msgs/srv/String "{value: '1 --$UAV_TYPE --enable-rangefinder'}"
   - px4_api:
       layout: tiled
       panes:
@@ -47,12 +47,12 @@ windows:
   - takeoff:
       layout: tiled
       panes:
-        - waitForCore; waitForAutomaticStart; armAndOffboard
+        - waitForCore && waitForAutomaticStart && armAndOffboard
   - rviz:
       layout: tiled
       panes:
-        - waitForCore; ros2 run rviz2 rviz2 -d ./rviz.rviz --ros-args -p use_sim_time:=true
+        - waitForCore && ros2 run rviz2 rviz2 -d ./rviz.rviz --ros-args -p use_sim_time:=true
   - layout:
       layout: tiled
       panes:
-        - waitForCore; applyI3Layout ./layout.json 'RViz$'
+        - waitForCore && applyI3Layout ./layout.json 'RViz$'
